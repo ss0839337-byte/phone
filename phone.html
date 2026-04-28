@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+<h2>📱 PHONE SCANNER</h2>
+<div id="reader"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDRjxTBzKThncyAfFW5RC5_0c7m2D9kFe8",
+  authDomain: "scanner-attendance-3516a.firebaseapp.com",
+  projectId: "scanner-attendance-3516a",
+  storageBucket: "scanner-attendance-3516a.firebasestorage.app",
+  messagingSenderId: "300829653261",
+  appId: "1:300829653261:web:d3e7cfdabb779852d4d844",
+  measurementId: "G-3GP530EQ7R"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+function onScanSuccess(text){
+  push(ref(db,"scans"), text);
+  alert("Фиристода шуд: " + text);
+}
+
+new Html5QrcodeScanner("reader",{fps:10,qrbox:250}).render(onScanSuccess);
+</script>
+</body>
+</html>
